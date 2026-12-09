@@ -4,6 +4,34 @@ PreTeXt book of *skeletal* (fill-in) lecture notes for SCU's MATH 13.
 Students complete them by hand — printed, or annotated on an iPad over
 the PDF — while the derivation is done in class.
 
+## Winter 2027
+
+This repo is the **Winter 2027** student book, published at
+https://mahmadi-ops.github.io/M13-W27-Skeletal-Notes/. It started (Dec 2026)
+as a copy of `mahmadi-ops/M13-Skeletal-Notes`, the Fall 2026 book, which
+stays live at its own address; the rest of this file describes the shared
+workflow and still names the Fall repos. Its companions are
+`mahmadi-ops/M13-W27` (completed notes, which start with every section
+unposted) and `mahmadi-ops/MATH13-Syllabus-Winter2027`. The Posting Desk
+panel still targets the Fall repos until it is switched over.
+
+The starting state, set at the instructor's request:
+
+- Every skeletal section is live except the binomial series section, which
+  stays unposted as in Fall (see the binomial note below).
+- In the Exercises chapter only Assignment 1 is live. Assignments 2-10,
+  the four review sets, the three sample past exams, Exams 1-3 and the final
+  review session are wrapped UNPOSTED in `source/exercises.ptx`; post them
+  with `scripts/desk_action.py post-notes <key>`.
+- All ten assignments' solutions are locked, restored from the Fall release
+  commits with Winter due dates: A1 2027-01-08, A2 01-15, A3 01-20,
+  A4 01-29, A5 02-05, A6 02-10, A7 02-19, A8 02-26, A9 03-03, A10 03-12.
+  Assignment 5's true/false part `rw23-9-a` was converted to the
+  plain-statement form (truth value in `<answer>`, reason in `<solution>`),
+  since its Fall `@correct`/`<feedback>` form would show the answer.
+- The front matter's Gradescope link points at the Winter syllabus, and
+  both publication files' `baseurl` name this repo's site.
+
 ## The Posting Desk
 
 This book is one of three repos driven by the instructor's Posting Desk
@@ -345,4 +373,4 @@ makes it a deploy target, which switches `pretext deploy` from its
 `output/print` rather than the 3 MB PDF.
 
 Deployed to GitHub Pages by `.github/workflows/pretext-deploy.yml`
-at https://mahmadi-ops.github.io/M13-Skeletal-Notes/
+at https://mahmadi-ops.github.io/M13-W27-Skeletal-Notes/

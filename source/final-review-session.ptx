@@ -40,9 +40,9 @@
 
   Three books carry this section, identical apart from the book address in
   the component="print" paragraph: MATH13-Skeletal-Instructor and
-  MATH13-Instructor, where it is live, and the student book
-  M13-Skeletal-Notes, where it was added unposted on Dec 2, 2026, at the
-  instructor's request; there `scripts/desk_action.py post-notes
+  MATH13-Instructor, where it is live, and the student books
+  M13-Skeletal-Notes (Fall 2026) and M13-W27-Skeletal-Notes (Winter 2027,
+  where it starts unposted); there `scripts/desk_action.py post-notes
   final-review-session` posts it. Keep the three copies, and the three
   copies of the deck, identical. The Posting Desk panel does not list it.
 
@@ -80,7 +80,7 @@
 
   <p component="print">
     The slides are in the online version of these notes:
-    <url href="https://mahmadi-ops.github.io/M13-Skeletal-Notes/sec-exercises-final-review-session.html" visual="mahmadi-ops.github.io/M13-Skeletal-Notes/sec-exercises-final-review-session.html"/>.
+    <url href="https://mahmadi-ops.github.io/M13-W27-Skeletal-Notes/sec-exercises-final-review-session.html" visual="mahmadi-ops.github.io/M13-W27-Skeletal-Notes/sec-exercises-final-review-session.html"/>.
   </p>
 
   <interactive component="web" xml:id="interactive-final-review-slides" iframe="final-review-slides.html" width="100%" aspect="4:3">
