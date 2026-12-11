@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Build the deployable site: the web book with the print PDF alongside it.
+# Build the deployable site: the web book with the print PDF alongside it,
+# and that PDF cut into one file per section in output/web/section-pdfs.
 #
 # The navbar carries a "PDF" button (see assets/custom.js) pointing at
 # math13-skeletal-notes.pdf next to the HTML pages, so the PDF has to end up
@@ -137,5 +138,13 @@ if [ "$PAGES" -lt "$MIN_PAGES" ]; then
     echo "         grep -n '^!' main.log" >&2
     exit 1
 fi
+
+# One PDF per section, cut from the book PDF at the page breaks that start
+# every section (project.ptx), for the section button that custom.js adds to
+# each section page.  This only runs once the book PDF has passed the checks
+# above, and it never fails the build: a section it cannot cut simply gets no
+# button.
+python3 scripts/split_section_pdfs.py "output/web/$PDF" output/web ||
+    echo "WARNING: scripts/split_section_pdfs.py failed; no section PDFs this time" >&2
 
 echo "Site ready in output/web (PDF: $PAGES pages, floor $MIN_PAGES, $(du -h "output/web/$PDF" | cut -f1))"

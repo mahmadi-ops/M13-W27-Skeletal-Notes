@@ -159,6 +159,37 @@ body.a4 .diagcess-navigation-controls {
   }
 }
 
+/* --- "Section PDF" button ---------------------------------------------
+ *
+ * On a section's pages custom.js puts a second button, for that section's
+ * own PDF, just before the book one. It is the outlined twin of the filled
+ * book button: same shape and accent, so the pair reads as one group, but
+ * light, so the two are not confused. Below 800px, where the theme shows
+ * icons only, it keeps a short label, the section number (.short).
+ */
+.ptx-navbar .section-pdf-button {
+  background-color: var(--primary-color-white-97);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  margin-right: 0;
+}
+
+.ptx-navbar .section-pdf-button .short {
+  display: none;
+}
+
+@media screen and (max-width: 800px) {
+  .ptx-navbar .section-pdf-button {
+    margin-right: 0;
+  }
+
+  .ptx-navbar .section-pdf-button .short {
+    display: inline;
+    margin-left: 4px;
+    font-size: 0.85em;
+  }
+}
+
 /* ------------------------------------------------------------------ *
  * The "Exercises" chapter is unnumbered.
  *

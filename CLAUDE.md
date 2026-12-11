@@ -31,6 +31,9 @@ The starting state, set at the instructor's request:
   since its Fall `@correct`/`<feedback>` form would show the answer.
 - The front matter's Gradescope link points at the Winter syllabus, and
   both publication files' `baseurl` name this repo's site.
+- Each section starts on a new page of the PDF and has its own PDF and a
+  Section PDF button on its pages (Dec 2026, this book only; see "Section
+  PDFs" under Building).
 
 ## The Posting Desk
 
@@ -366,6 +369,28 @@ next to the HTML pages. Three pieces have to stay in step:
 `scripts/build-site.sh` is what CI runs, so a plain `pretext build web`
 leaves the button pointing at a file that is not there. That is only a
 local-preview wrinkle; use the script when you want to check the button.
+
+### Section PDFs (Winter 2027 only)
+
+At the instructor's request (Dec 2026) every section of the notes can also
+be downloaded on its own, in this book only; the Fall books are unchanged.
+
+- The print and latex targets in `project.ptx` set `latex.preamble.late`
+  to a hook that starts every section on a new page, except the first
+  section of a chapter, which stays under the chapter heading.
+- `scripts/build-site.sh` then runs `scripts/split_section_pdfs.py`, which
+  cuts the book PDF at those page breaks into
+  `output/web/section-pdfs/<section id>.pdf` and writes
+  `section-pdfs/sections.json`, mapping every page of a section (its
+  subsections included) to its file. Only `sec-skel-*` sections get a file;
+  worksheets do not. It matches the PDF's bookmarks to the web table of
+  contents chapter by chapter, skips anything that does not line up with a
+  warning in the build log, and never fails the build.
+- `assets/custom.js` reads that map and puts a **Section PDF** button (an
+  outlined twin of the book button, showing the section number on phones)
+  before the navbar's PDF button, which is now labelled **Book PDF**.
+- The files follow the Posting Desk: an unposted section has no file and
+  no button, and posting it brings both back on the next deploy.
 
 Do **not** give the print target a `deploy-dir` to publish the PDF: that
 makes it a deploy target, which switches `pretext deploy` from its

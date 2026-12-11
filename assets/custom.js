@@ -140,7 +140,8 @@
 })();
 
 /* ------------------------------------------------------------------ *
- * "PDF" button in the navigation bar.
+ * "Book PDF" button in the navigation bar, and on the pages of a section
+ * a "Section PDF" button before it (see addSectionButton below).
  *
  * These notes are meant to be completed by hand, so the PDF is the copy
  * students actually work on -- printed, or annotated on an iPad. PreTeXt has
@@ -186,18 +187,98 @@
 
     var name = document.createElement("span");
     name.className = "name";
-    name.textContent = "PDF";
+    name.textContent = "Book PDF";
 
     a.appendChild(icon);
     a.appendChild(name);
 
-    // Sit just before the Prev/Up/Next group, which is pinned to the right.
+    // Sit just before the Prev/Up/Next group, which is pinned to the right
+    // (and so after the section button, whichever of the two arrives first).
     var tree = contents.querySelector(".treebuttons");
     if (tree) {
       contents.insertBefore(a, tree);
     } else {
       contents.appendChild(a);
     }
+  }
+
+  /* "Section PDF" button, on the pages of the notes' sections.
+   *
+   * scripts/split_section_pdfs.py cuts the book PDF into one file per section
+   * and writes section-pdfs/sections.json, which maps every page of a section
+   * (its subsections are pages of their own) to that section's file. A page
+   * the map does not list -- a worksheet, the preface -- gets no button.
+   * Below 800px the navbar shows icons only, so this button keeps a short
+   * label, the section number, to tell it apart from the book button.
+   */
+  var SECTION_MAP = "section-pdfs/sections.json";
+
+  function addSectionButton(entry) {
+    var contents = document.querySelector("#ptx-navbar .ptx-navbar-contents");
+    if (!contents || contents.querySelector(".section-pdf-button")) return;
+
+    var a = document.createElement("a");
+    a.className = "pdf-button section-pdf-button button";
+    a.href = entry.pdf;
+    a.title =
+      "Download Section " + entry.number + ", " + entry.title +
+      ", as a PDF (" + entry.pages + (entry.pages === 1 ? " page" : " pages") +
+      "), to print or annotate";
+    a.target = "_blank";
+    a.rel = "noopener";
+
+    var icon = document.createElement("span");
+    icon.className = "icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML =
+      '<svg viewBox="0 0 24 24" width="18" height="18" focusable="false" ' +
+      'aria-hidden="true"><path fill="currentColor" d="M6 2h7l5 5v13a2 2 0 0 ' +
+      '1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm6.5 1.5V8H17l-4.5-4.5zM12 10.5' +
+      'a.75.75 0 0 0-.75.75v3.19l-1.22-1.22a.75.75 0 1 0-1.06 1.06l2.5 2.5a' +
+      '.75.75 0 0 0 1.06 0l2.5-2.5a.75.75 0 1 0-1.06-1.06l-1.22 1.22v-3.19' +
+      'a.75.75 0 0 0-.75-.75z"/></svg>';
+
+    var name = document.createElement("span");
+    name.className = "name";
+    name.textContent = "Section PDF";
+
+    var short = document.createElement("span");
+    short.className = "short";
+    short.textContent = entry.number;
+
+    a.appendChild(icon);
+    a.appendChild(name);
+    a.appendChild(short);
+
+    var book = contents.querySelector(".pdf-button:not(.section-pdf-button)");
+    var tree = contents.querySelector(".treebuttons");
+    if (book) {
+      contents.insertBefore(a, book);
+    } else if (tree) {
+      contents.insertBefore(a, tree);
+    } else {
+      contents.appendChild(a);
+    }
+  }
+
+  function addSectionButtonIfPresent() {
+    if (window.location.protocol === "file:" || typeof fetch !== "function") return;
+    var page = window.location.pathname.split("/").pop() || "index.html";
+    try {
+      page = decodeURIComponent(page);
+    } catch (e) {
+      /* leave it as it is */
+    }
+    fetch(SECTION_MAP)
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (map) {
+        if (map && map[page]) addSectionButton(map[page]);
+      })
+      .catch(function () {
+        /* no section PDFs built: leave the navbar as it was */
+      });
   }
 
   /* Only offer the button if the PDF is actually there.
@@ -226,8 +307,10 @@
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", addPdfButtonIfPresent);
+    document.addEventListener("DOMContentLoaded", addSectionButtonIfPresent);
   } else {
     addPdfButtonIfPresent();
+    addSectionButtonIfPresent();
   }
 })();
 
